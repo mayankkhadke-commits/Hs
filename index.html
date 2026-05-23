@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayank Khadke — Portfolio of Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F0D080;
+  --gold-pale: #F7E9C0;
+  --gold-dark: #8B6914;
+  --black: #080808;
+  --dark: #111111;
+  --dark2: #181818;
+  --dark3: #222222;
+  --white: #F5F0E8;
+  --muted: #888880;
+  --border: rgba(201,168,76,0.18);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { background:var(--black); color:var(--white); font-family:'Cormorant Garamond',serif; overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  padding:18px 60px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(8,8,8,0.92); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo { font-family:'Playfair Display',serif; font-size:18px; font-weight:700; color:var(--gold); letter-spacing:2px; }
+.nav-links { display:flex; gap:0; }
+.nav-links a {
+  color:var(--muted); font-size:12px; letter-spacing:3px; text-transform:uppercase;
+  text-decoration:none; padding:8px 20px;
+  border:1px solid transparent;
+  transition:color .25s, border-color .25s;
+}
+.nav-links a:hover { color:var(--gold); border-color:var(--border); }
+.nav-cta {
+  background:var(--gold); color:var(--black); font-size:11px; letter-spacing:3px;
+  text-transform:uppercase; padding:10px 24px; border:none; cursor:pointer;
+  font-family:'Cormorant Garamond',serif; font-weight:600;
+  transition:background .25s, transform .2s;
+  text-decoration:none; display:inline-block;
+}
+.nav-cta:hover { background:var(--gold-light); transform:translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  padding:120px 60px 80px;
+  background:radial-gradient(ellipse 120% 80% at 50% -10%, #1e1400 0%, var(--black) 60%);
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:'';position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,0.04) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,0.04) 80px);
+  pointer-events:none;
+}
+.hero-eyebrow {
+  font-size:11px; letter-spacing:7px; text-transform:uppercase; color:var(--gold);
+  margin-bottom:32px;
+  opacity:0; animation:fadeUp .9s ease .1s forwards;
+}
+.hero-name {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(64px,10vw,130px); font-weight:900; line-height:.95;
+  letter-spacing:-2px;
+  background:linear-gradient(160deg, var(--gold-pale) 0%, var(--gold) 45%, var(--gold-dark) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  opacity:0; animation:fadeUp .9s ease .25s forwards;
+}
+.hero-rule { width:100px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:32px auto; opacity:0; animation:fadeUp .9s ease .4s forwards; }
+.hero-tagline {
+  font-size:clamp(15px,2vw,20px); font-weight:300; letter-spacing:3px;
+  color:var(--muted); text-transform:uppercase;
+  opacity:0; animation:fadeUp .9s ease .55s forwards;
+}
+.hero-desc {
+  max-width:620px; font-size:18px; font-weight:300; line-height:1.85;
+  color:rgba(245,240,232,.65); margin:28px auto 0;
+  opacity:0; animation:fadeUp .9s ease .7s forwards;
+}
+.hero-actions {
+  display:flex; gap:16px; margin-top:48px; justify-content:center;
+  opacity:0; animation:fadeUp .9s ease .85s forwards;
+}
+.btn-primary {
+  padding:14px 40px; background:var(--gold); color:var(--black);
+  font-family:'Cormorant Garamond',serif; font-size:13px; font-weight:600;
+  letter-spacing:3px; text-transform:uppercase; border:none; cursor:pointer;
+  text-decoration:none; display:inline-block;
+  transition:background .25s, transform .2s;
+}
+.btn-primary:hover { background:var(--gold-light); transform:translateY(-2px); }
+.btn-outline {
+  padding:14px 40px; background:transparent; color:var(--gold);
+  font-family:'Cormorant Garamond',serif; font-size:13px; font-weight:600;
+  letter-spacing:3px; text-transform:uppercase;
+  border:1px solid rgba(201,168,76,.4); cursor:pointer;
+  text-decoration:none; display:inline-block;
+  transition:border-color .25s, background .25s, transform .2s;
+}
+.btn-outline:hover { border-color:var(--gold); background:rgba(201,168,76,.07); transform:translateY(-2px); }
+
+.hero-stats {
+  display:flex; gap:0; margin-top:64px; width:100%; max-width:880px;
+  border:1px solid var(--border);
+  opacity:0; animation:fadeUp .9s ease 1s forwards;
+}
+.h-stat { flex:1; padding:24px 16px; text-align:center; border-right:1px solid var(--border); }
+.h-stat:last-child { border-right:none; }
+.h-stat-num { font-family:'Playfair Display',serif; font-size:34px; font-weight:700; color:var(--gold); display:block; }
+.h-stat-label { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-top:5px; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION */
+.section { padding:100px 80px; max-width:1280px; margin:0 auto; }
+.sec-label { font-size:10px; letter-spacing:6px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.sec-title { font-family:'Playfair Display',serif; font-size:clamp(40px,5vw,72px); font-weight:900; line-height:1.05; margin-bottom:60px; }
+.sec-title span { color:var(--gold); }
+.sec-title em { font-style:italic; }
+
+/* FINANCE — HERO BLOCK */
+.finance-hero {
+  background:var(--dark2); border:1px solid var(--border);
+  padding:72px 80px;
+  position:relative; overflow:hidden;
+  margin-bottom:32px;
+}
+.finance-hero::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.finance-hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.fh-left h2 { font-family:'Playfair Display',serif; font-size:clamp(32px,4vw,52px); font-weight:900; line-height:1.1; margin-bottom:20px; }
+.fh-left h2 span { color:var(--gold); }
+.fh-left p { font-size:17px; font-weight:300; color:rgba(245,240,232,.65); line-height:1.85; }
+.fh-right { display:flex; flex-direction:column; gap:20px; }
+.fin-metric {
+  background:var(--dark3); padding:28px 32px;
+  border-left:3px solid var(--gold);
+}
+.fin-metric-label { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+.fin-metric-value { font-family:'Playfair Display',serif; font-size:42px; font-weight:700; color:var(--gold); line-height:1; }
+.fin-metric-sub { font-size:13px; color:rgba(245,240,232,.5); margin-top:6px; }
+.return-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(201,168,76,.12); border:1px solid rgba(201,168,76,.3);
+  padding:6px 14px; font-size:13px; color:var(--gold); margin-top:10px;
+}
+
+/* PILLAR CARDS */
+.pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--dark3); }
+.pillar {
+  background:var(--dark2); padding:44px 36px;
+  border-bottom:2px solid transparent;
+  transition:border-color .3s, background .3s;
+  position:relative;
+}
+.pillar:hover { border-color:var(--gold); background:var(--dark3); }
+.pillar-num { font-size:11px; letter-spacing:4px; color:var(--gold-dark); margin-bottom:16px; font-family:'Playfair Display',serif; font-style:italic; }
+.pillar-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--gold-pale); margin-bottom:12px; }
+.pillar-desc { font-size:15px; color:var(--muted); line-height:1.75; font-weight:300; }
+.pillar-badge { margin-top:18px; font-size:12px; color:var(--gold); letter-spacing:1px; padding-left:12px; border-left:2px solid var(--gold); }
+
+/* SPORTS FULL LIST */
+.sports-full {
+  background:var(--dark2); border:1px solid var(--border);
+  padding:60px 80px;
+}
+.sports-full-title { font-family:'Playfair Display',serif; font-size:14px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:36px; }
+.sports-table { width:100%; border-collapse:collapse; }
+.sports-table tr { border-bottom:1px solid rgba(201,168,76,.1); }
+.sports-table tr:last-child { border-bottom:none; }
+.sports-table td { padding:20px 24px; font-size:16px; color:var(--white); font-weight:300; }
+.sports-table td:first-child { width:48px; font-size:22px; }
+.sports-table td:last-child { color:var(--muted); font-size:13px; letter-spacing:1px; text-align:right; }
+.sports-table tr:hover td { background:rgba(201,168,76,.04); }
+
+/* ULTRA */
+.ultra-strip {
+  background:var(--gold); padding:60px 80px;
+  display:grid; grid-template-columns:auto 1fr; gap:60px; align-items:center;
+}
+.ultra-num { font-family:'Playfair Display',serif; font-size:120px; font-weight:900; color:var(--black); line-height:1; letter-spacing:-4px; }
+.ultra-text h3 { font-family:'Playfair Display',serif; font-size:36px; font-weight:900; color:var(--black); margin-bottom:12px; }
+.ultra-text p { font-size:17px; color:rgba(8,8,8,.65); line-height:1.8; max-width:540px; }
+
+/* DOE */
+.doe-block {
+  background:var(--dark2); border:1px solid var(--border);
+  padding:60px 80px;
+  display:grid; grid-template-columns:80px 1fr; gap:48px; align-items:center;
+}
+.doe-icon { font-size:64px; }
+.doe-title { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; color:var(--gold); margin-bottom:12px; }
+.doe-desc { font-size:16px; color:var(--muted); line-height:1.85; font-weight:300; max-width:640px; }
+
+/* MEDALS STRIP */
+.medals-strip {
+  background:var(--dark2); border:1px solid var(--border);
+  display:grid; grid-template-columns:1fr auto; align-items:center;
+  padding:60px 80px; gap:60px;
+}
+.ms-text h3 { font-family:'Playfair Display',serif; font-size:clamp(28px,3vw,44px); font-weight:900; margin-bottom:14px; }
+.ms-text p { font-size:16px; color:var(--muted); line-height:1.85; max-width:560px; font-weight:300; }
+.ms-num { font-family:'Playfair Display',serif; font-size:100px; font-weight:900; color:var(--gold); line-height:1; white-space:nowrap; }
+
+/* FOOTER */
+footer {
+  background:var(--dark2); border-top:1px solid var(--border);
+  padding:60px 80px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.footer-name { font-family:'Playfair Display',serif; font-size:28px; color:var(--gold); }
+.footer-sub { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+.footer-right { text-align:right; font-size:12px; color:var(--muted); letter-spacing:2px; line-height:2.2; }
+
+@media(max-width:900px){
+  nav { padding:16px 24px; }
+  .nav-links { display:none; }
+  .hero,.section { padding:80px 24px 60px; }
+  .hero-stats { flex-wrap:wrap; }
+  .h-stat { flex:0 0 50%; }
+  .finance-hero-grid { grid-template-columns:1fr; gap:40px; padding:40px 32px; }
+  .finance-hero { padding:0; }
+  .pillars { grid-template-columns:1fr; }
+  .ultra-strip,.doe-block,.medals-strip { grid-template-columns:1fr; padding:48px 32px; gap:28px; }
+  footer { flex-direction:column; gap:20px; text-align:center; padding:40px 24px; }
+  .sports-full { padding:40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MK</div>
+  <div class="nav-links">
+    <a href="#finance">Finance</a>
+    <a href="#sports">Athletics</a>
+    <a href="#business">Business</a>
+    <a href="#awards">Awards</a>
+  </div>
+  <a href="#finance" class="nav-cta">View Portfolio</a>
+</nav>
+
+<div class="hero">
+  <p class="hero-eyebrow">Portfolio of Excellence · 2025</p>
+  <h1 class="hero-name">Mayank<br>Khadke</h1>
+  <div class="hero-rule"></div>
+  <p class="hero-tagline">Athlete · Investor · Entrepreneur · Builder</p>
+  <p class="hero-desc">At 15, Mayank has earned 60+ competition medals, generated ~30,000 AED from self-taught trading, achieved 25% portfolio returns in 3 months, competed in Muay Thai fight nights, completed a 50km ultra marathon, and built technology products from the ground up.</p>
+  <div class="hero-actions">
+    <a href="#finance" class="btn-primary">Financial Record</a>
+    <a href="#sports" class="btn-outline">Athletic Record</a>
+  </div>
+  <div class="hero-stats">
+    <div class="h-stat"><span class="h-stat-num">60+</span><span class="h-stat-label">Medals</span></div>
+    <div class="h-stat"><span class="h-stat-num">~30K AED</span><span class="h-stat-label">Trading Returns</span></div>
+    <div class="h-stat"><span class="h-stat-num">25%</span><span class="h-stat-label">Portfolio Return</span></div>
+    <div class="h-stat"><span class="h-stat-num">50km</span><span class="h-stat-label">Ultra Marathon</span></div>
+    <div class="h-stat"><span class="h-stat-num">15</span><span class="h-stat-label">Years Old</span></div>
+  </div>
+</div>
+
+<!-- FINANCE -->
+<div id="finance" class="section" style="padding-bottom:40px">
+  <p class="sec-label">01 — Finance & Investment</p>
+  <h2 class="sec-title">Self-Taught.<br><em>Real Capital.</em> <span>Real Returns.</span></h2>
+</div>
+<div class="finance-hero">
+  <div class="finance-hero-grid">
+    <div class="fh-left">
+      <h2>~30,000 AED<br><span>From Trading Alone</span></h2>
+      <p>Entirely self-taught, Mayank entered live financial markets and generated close to 30,000 AED through active trading — reading charts, building strategies, managing risk and executing under pressure. No course. No mentor. Pure self-driven mastery of a domain most adults never attempt.</p>
+      <br>
+      <p style="color:rgba(245,240,232,.65);font-size:17px;font-weight:300;line-height:1.85">Alongside trading, his long-term investment portfolio delivered <strong style="color:var(--gold)">25% returns in just 3 months</strong> — a performance that would draw serious attention from institutional investors at any age.</p>
+    </div>
+    <div class="fh-right">
+      <div class="fin-metric">
+        <div class="fin-metric-label">Active Trading · Self-Taught</div>
+        <div class="fin-metric-value">~30,000</div>
+        <div class="fin-metric-sub">AED Generated — Live Markets</div>
+      </div>
+      <div class="fin-metric">
+        <div class="fin-metric-label">Investment Portfolio Return</div>
+        <div class="fin-metric-value">+25%</div>
+        <div class="fin-metric-sub">In 3 Months</div>
+        <div class="return-badge">↑ 25% Return · 3 Month Period</div>
+      </div>
+      <div class="fin-metric">
+        <div class="fin-metric-label">Long-Term Holdings</div>
+        <div class="fin-metric-value">~6,000</div>
+        <div class="fin-metric-sub">AED Active Portfolio Earnings</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS PILLARS -->
+<div id="business" class="section" style="padding-bottom:0">
+  <p class="sec-label">02 — Pillars of Achievement</p>
+  <h2 class="sec-title">Five Domains of<br><span>Excellence</span></h2>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-num">I.</div>
+      <div class="pillar-title">Academics</div>
+      <div class="pillar-desc">Consistent, rigorous academic engagement across all subjects. A disciplined mind built to perform under pressure and absorb knowledge quickly.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">II.</div>
+      <div class="pillar-title">Sports & Combat</div>
+      <div class="pillar-desc">60+ gymnastics medals. Muay Thai fight nights. 50km ultra marathon. Martial arts. Skiing, sailing, horse riding, football and more — across eight disciplines.</div>
+      <div class="pillar-badge">60 Medals · Fight Nights · 50KM Run</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">III.</div>
+      <div class="pillar-title">Business & Entrepreneurship</div>
+      <div class="pillar-desc">Founded and ran multiple ventures with peers. Developed commercial instinct through real execution — pitching, building, iterating. Not theory. Practice.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">IV.</div>
+      <div class="pillar-title">Finance & Trading</div>
+      <div class="pillar-desc">~30,000 AED from self-taught trading. 25% portfolio returns in 3 months. Self-directed investor and trader operating in live markets without a safety net.</div>
+      <div class="pillar-badge">~36K AED Total · 25% Return</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">V.</div>
+      <div class="pillar-title">Technology & Development</div>
+      <div class="pillar-desc">Built multiple self-improvement applications from scratch. Designs, codes and ships working products — the full stack of a modern builder at 15.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">VI.</div>
+      <div class="pillar-title">Duke of Edinburgh</div>
+      <div class="pillar-desc">Bronze Award completed — volunteering, physical activity, skill development and expedition all delivered. A globally recognised mark of all-round character.</div>
+      <div class="pillar-badge">Bronze Level · Completed</div>
+    </div>
+  </div>
+</div>
+
+<!-- MEDALS -->
+<div id="medals" class="section" style="padding-bottom:40px">
+  <p class="sec-label">03 — Gymnastics</p>
+  <h2 class="sec-title">60 Medals in<br><span>Competition</span></h2>
+</div>
+<div class="medals-strip">
+  <div class="ms-text">
+    <h3>A Record Built Over Years</h3>
+    <p>Sixty competition medals in gymnastics — one of the most technically demanding and physically brutal sports in the world. Each one earned through training that begins before most people are awake. This record speaks to a standard of excellence Mayank holds in every part of his life.</p>
+  </div>
+  <div class="ms-num">60+</div>
+</div>
+
+<!-- SPORTS -->
+<div id="sports" class="section" style="padding-bottom:40px">
+  <p class="sec-label">04 — Athletic Portfolio</p>
+  <h2 class="sec-title">Every Arena.<br><span>Every Discipline.</span></h2>
+</div>
+<div class="sports-full" style="max-width:1280px;margin:0 auto 0;">
+  <div class="sports-full-title">Complete Athletic Record</div>
+  <table class="sports-table">
+    <tr><td>🤸</td><td>Gymnastics</td><td>60+ Competition Medals</td></tr>
+    <tr><td>🥊</td><td>Muay Thai</td><td>Multiple Fight Nights Competed</td></tr>
+    <tr><td>🥋</td><td>Martial Arts</td><td>Trained & Experienced</td></tr>
+    <tr><td>🏃</td><td>Ultra Marathon</td><td>50km Completed — Non-Stop</td></tr>
+    <tr><td>⛷️</td><td>Skiing</td><td>Proficient</td></tr>
+    <tr><td>⛵</td><td>Sailing</td><td>Experienced</td></tr>
+    <tr><td>🐎</td><td>Horse Riding</td><td>Experienced</td></tr>
+    <tr><td>⚽</td><td>Football</td><td>School Team Player</td></tr>
+  </table>
+</div>
+
+<!-- ULTRA MARATHON -->
+<div class="ultra-strip" style="max-width:100%;margin-top:2px;">
+  <div class="ultra-num">50</div>
+  <div class="ultra-text">
+    <h3>Kilometres. Non-Stop.</h3>
+    <p>A 50km ultra marathon completed in a single, unbroken effort. At 15. This is the defining physical statement of who Mayank is — the kind of person who goes further than the point where others stop. The distance most people drive.</p>
+  </div>
+</div>
+
+<!-- DOE -->
+<div id="awards" class="section" style="padding-bottom:40px">
+  <p class="sec-label">05 — Distinction</p>
+  <h2 class="sec-title">Duke of Edinburgh<br><span>Award</span></h2>
+</div>
+<div class="doe-block" style="max-width:1280px;margin:0 auto;">
+  <div class="doe-icon">🎖️</div>
+  <div>
+    <div class="doe-title">Bronze Level — Completed</div>
+    <div class="doe-desc">The Duke of Edinburgh Award is globally recognised as the gold standard of youth achievement. Bronze requires sustained commitment to volunteering, physical activity, skill development and a wilderness expedition. It does not measure talent — it measures character, consistency and follow-through. Mayank has all three.</div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="footer-name">Mayank Khadke</div>
+    <div class="footer-sub">Athlete · Trader · Entrepreneur · Builder · Age 15</div>
+  </div>
+  <div class="footer-right">
+    +971 58 581 9492<br>
+    mayankkhadke1@gmail.com
+  </div>
+</footer>
+
+</body>
+</html>
